@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="BLΛƆKƧTΛRƧ Official K-pop Website">
+<title>BLΛƆKƧTΛRƧ | Official Website</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+:root{
+--bg:#090711;
+--panel:#151020;
+--purple:#a855f7;
+--pink:#f472b6;
+--white:#fff;
+--muted:#b8afc5;
+--border:rgba(255,255,255,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:white;font-family:'Poppins',sans-serif;line-height:1.6}
+a{text-decoration:none;color:inherit}
+button,input,textarea,select{font:inherit}
+header{position:sticky;top:0;z-index:1000;background:rgba(9,7,17,.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.navbar{max-width:1200px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.logo{font-family:'Orbitron',sans-serif;font-size:21px;font-weight:800;letter-spacing:2px;background:linear-gradient(90deg,var(--purple),var(--pink));color:transparent;background-clip:text}
+.nav-links{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+.nav-links a{font-size:12px;color:#e5dcec;transition:.3s}
+.nav-links a:hover{color:var(--pink)}
+.language-selector{display:flex;gap:6px}
+.language-selector button{background:#21172e;color:white;border:1px solid var(--border);padding:7px 10px;border-radius:20px;cursor:pointer;font-size:12px}
+.language-selector button.active{background:linear-gradient(90deg,#7e22ce,#db2777)}
+.menu-btn{display:none;background:none;color:white;border:0;font-size:24px;cursor:pointer}
+
+.hero{min-height:620px;display:grid;place-items:center;text-align:center;padding:90px 20px;background:linear-gradient(rgba(9,7,17,.48),rgba(9,7,17,.94)),url("images/blackstars-banner.jpg") center/cover no-repeat}
+.hero-content{max-width:850px}
+.hero h1{font-family:'Orbitron',sans-serif;font-size:clamp(35px,8vw,80px);letter-spacing:5px;line-height:1.3;text-shadow:0 0 30px #a855f799}
+.hero p{color:#e7ddec;margin:20px auto;font-size:17px}
+.tagline{color:var(--pink);letter-spacing:4px;font-size:12px;font-weight:600}
+.btn{display:inline-block;padding:12px 20px;margin:7px 4px;border:1px solid var(--purple);border-radius:30px;color:white;background:linear-gradient(100deg,#7e22ce,#db2777);font-weight:600;cursor:pointer;transition:.3s;font-size:13px}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 25px #a855f755}
+.btn-outline{background:transparent}
+
+section{padding:80px 20px}
+.container{max-width:1150px;margin:auto}
+.section-title{font-family:'Orbitron',sans-serif;font-size:clamp(25px,5vw,38px);text-align:center;margin-bottom:12px}
+.section-subtitle{color:var(--muted);text-align:center;margin:0 auto 40px;max-width:700px}
+.accent{color:var(--pink)}
+.about{text-align:center;background:linear-gradient(180deg,#100b1b,#0b0812)}
+.about p{max-width:800px;margin:18px auto;color:var(--muted)}
+
+.members-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:22px}
+.member-card{background:var(--panel);border:1px solid var(--border);border-radius:18px;overflow:hidden;transition:.3s}
+.member-card:hover{transform:translateY(-7px);border-color:var(--purple)}
+.member-card img{width:100%;height:270px;object-fit:cover;background:#21172e}
+.member-info{padding:17px;text-align:center}
+.member-info h3{font-family:'Orbitron',sans-serif;letter-spacing:2px;color:var(--pink)}
+.member-info p{color:var(--muted);font-size:13px}
+  video {
+            width: 100%;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            background: #000;
+        }
+
+.music{background:#100b1b}
+.music-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
+.music-card{padding:20px;background:var(--panel);border:1px solid var(--border);border-radius:16px;text-align:center;transition:.3s}
+.music-card:hover{transform:translateY(-5px);border-color:var(--purple)}
+.cover{height:150px;border-radius:12px;background:linear-gradient(135deg,#6b21a8,#db2777);display:grid;place-items:center;font-size:42px;margin-bottom:15px;overflow:hidden}
+.music-card p{color:var(--muted);font-size:13px;margin:8px}
+
+.video-grid,.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.video-card,.gallery-item{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:12px;overflow:hidden}
+.video-card iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px}
+.video-card h3{padding:10px 3px;font-size:15px}
+.gallery-item img,.gallery-item video{width:100%;height:230px;object-fit:cover;border-radius:10px}
+.gallery-item p{color:var(--muted);padding:8px 2px;font-size:13px}
+.upload-area{text-align:center;padding:22px;border:1px dashed var(--purple);border-radius:15px;margin-bottom:25px;background:#130d20}
+.upload-area input{max-width:100%;margin:12px;color:var(--muted)}
+
+.fans{background:#100b1b}
+.contact-form{max-width:720px;margin:auto;background:var(--panel);padding:25px;border:1px solid var(--border);border-radius:18px}
+.contact-form input,.contact-form textarea,.contact-form select{width:100%;padding:13px 15px;margin:9px 0;color:white;background:#0b0812;border:1px solid var(--border);border-radius:9px;outline:none}
+.contact-form textarea{min-height:120px;resize:vertical}
+.contact-form select option{background:#151020}
+.fan-message{padding:15px;margin-top:14px;background:#0d0a15;border-left:3px solid var(--pink);border-radius:8px;overflow-wrap:anywhere}
+.fan-message small{color:var(--muted)}
+.notice{color:#c9b8d9;font-size:12px;margin-top:12px}
+
+.management{background:linear-gradient(180deg,#0b0812,#170d24)}
+.management-card{max-width:800px;margin:auto;padding:30px;text-align:center;background:var(--panel);border:1px solid var(--border);border-radius:20px}
+.management-card p{color:var(--muted);margin:12px 0 20px}
+.contact-link{display:flex;align-items:center;justify-content:center;gap:12px;padding:15px;margin:12px auto;max-width:520px;border-radius:12px;background:#0c0914;border:1px solid var(--border);transition:.3s;overflow-wrap:anywhere}
+.contact-link:hover{border-color:var(--pink);transform:translateY(-2px)}
+.contact-link i{color:var(--pink);font-size:23px}
+.whatsapp i{color:#25d366}
+.whatsapp{border-color:#25d36655}
+
+.socials{display:flex;justify-content:center;align-items:center;gap:24px;margin:22px auto;flex-wrap:wrap}
+.socials a{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#21172e;border:1px solid var(--border);font-size:22px;transition:.3s}
+.socials a:hover{transform:translateY(-5px);border-color:var(--pink);color:var(--pink)}
+.social-label{text-align:center;color:var(--muted);font-size:12px;margin-top:10px}
+footer{text-align:center;padding:30px 20px;border-top:1px solid var(--border);color:var(--muted);background:#08060d}
+
+@media(max-width:900px){
+.menu-btn{display:block}
+.navbar{flex-wrap:wrap}
+.nav-links{display:none;position:absolute;top:65px;left:0;right:0;padding:20px;background:#100b1b;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--border)}
+.nav-links.show{display:flex}
+.hero{min-height:520px}
+section{padding:60px 16px}
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<nav class="navbar">
+<a href="#home" class="logo">BLΛƆKƧTΛRƧ</a>
+<button class="menu-btn" id="menuBtn" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+
+<div class="nav-links" id="navLinks">
+<a href="#home" data-en="Home" data-ko="홈">Home</a>
+<a href="#about" data-en="About Us" data-ko="소개">About Us</a>
+<a href="#members" data-en="Members" data-ko="멤버">Members</a>
+<a href="#music" data-en="Music" data-ko="음악">Music</a>
+<a href="#videos" data-en="Videos" data-ko="영상">Videos</a>
+<a href="#gallery" data-en="Gallery" data-ko="갤러리">Gallery</a>
+<a href="#fans" data-en="Fans" data-ko="팬 커뮤니티">Fans</a>
+<a href="#management" data-en="Management" data-ko="매니지먼트">Management</a>
+</div>
+
+<div class="language-selector">
+<button id="enButton" class="active" onclick="changeLanguage('en')">🇬🇧 EN</button>
+<button id="koButton" onclick="changeLanguage('ko')">🇰🇷 한국어</button>
+</div>
+</nav>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+<div class="hero-content">
+<div class="tagline" data-en="THE NEW GENERATION OF K-POP" data-ko="K-POP의 새로운 세대">THE NEW GENERATION OF K-POP</div>
+<h1>BLΛƆKƧTΛRƧ</h1>
+<p data-en="Five stars. One universe. Infinite dreams." data-ko="다섯 개의 별. 하나의 우주. 무한한 꿈.">Five stars. One universe. Infinite dreams.</p>
+<a href="#music" class="btn" data-en="Discover Our Music" data-ko="음악 감상하기">Discover Our Music</a>
+<a href="#members" class="btn btn-outline" data-en="Meet The Members" data-ko="멤버 만나기">Meet The Members</a>
+</div>
+</section>
+
+<section class="about" id="about">
+<div class="container">
+<h2 class="section-title">ABOUT <span class="accent">BLΛƆKƧTΛRƧ</span></h2>
+<p data-en="BLΛƆKƧTΛRƧ is a virtual music group inspired by the K-pop universe. Through music, images, videos and creativity, our five members share their passion with fans around the world."
+data-ko="BLΛƆKƧTΛRƧ는 K-POP 세계에서 영감을 받은 가상 음악 그룹입니다. 음악, 이미지, 영상과 창의성을 통해 다섯 멤버가 전 세계 팬들과 열정을 나눕니다.">
+BLΛƆKƧTΛRƧ is a virtual music group inspired by the K-pop universe. Through music, images, videos and creativity, our five members share their passion with fans around the world.</p>
+<p><strong>Our universe. Our music. Our stars.</strong></p>
+</div>
+</section>
+
+<section id="members">
+<div class="container">
+<h2 class="section-title">MEET THE <span class="accent">MEMBERS</span></h2>
+<p class="section-subtitle">Discover the five members of BLΛƆKƧTΛRƧ.</p>
+
+<div class="members-grid">
+<article class="member-card"><img src="image/rayn.png" alt="RAYN"><div class="member-info"><h3>RAYN</h3><p>Female Vocal · Rap · White Hair</p></div></article>
+<article class="member-card"><img src="image/lina.png" alt="LINA"><div class="member-info"><h3>LINA</h3><p>Female Vocal · Black Hair</p></div></article>
+<article class="member-card"><img src="image/sora.png" alt="SORA"><div class="member-info"><h3>SORA</h3><p>Female Vocal · Red and Black Hair</p></div></article>
+<article class="member-card"><img src="image/zia.png" alt="ZIA"><div class="member-info"><h3>ZIA</h3><p>Female Vocal · Pink Hair</p></div></article>
+<article class="member-card"><img src="image/jay.png" alt="JAY"><div class="member-info"><h3>JAY</h3><p>Male Vocal · Black Hair</p></div></article>
+</div>
+</div>
+</section>
+
+<section class="music" id="music">
+<div class="container">
+<h2 class="section-title">OUR <span class="accent">MUSIC</span></h2>
+<p class="section-subtitle">Listen to BLΛƆKƧTΛRƧ songs directly on Suno.</p>
+
+<div class="music-grid" id="musicGrid"></div>
+
+<p style="text-align:center;margin-top:25px">
+<a class="btn btn-outline" href="https://suno.com/@blackstars1" target="_blank" rel="noopener">
+<i class="fas fa-compact-disc"></i> VISIT OUR SUNO PROFILE
+</a>
+</p>
+</div>
+</section>
+
+<section id="videos">
+<div class="container">
+<h2 class="section-title">OFFICIAL <span class="accent">VIDEOS</span></h2>
+<p class="section-subtitle">Watch BLΛƆKƧTΛRƧ videos and performances.</p>
+
+
+
+<article class="video-card">
+<a href="https://youtube.com/shorts/iyzWQQgi7fg?si=h72WaA9KAEq7B-pr" target="_blank" rel="noopener">
+<div style="aspect-ratio:16/9;display:grid;place-items:center;background:#21172e;border-radius:10px">
+<i class="fab fa-youtube" style="font-size:48px;color:#f472b6"></i>
+</div>
+<h3>Visit Our Official YouTube Channel</h3>
+</a>
+</article>
+</div>
+</div>
+</section>
+
+<section id="gallery">
+<div class="container">
+<h2 class="section-title">PHOTO <span class="accent">GALLERY</span></h2>
+<p class="section-subtitle">Explore BLΛƆKƧTΛRƧ pictures and memories.</p>
+
+<div class="upload-area">
+<h3>Add Photos or Videos</h3>
+<input type="file" id="galleryUpload" accept="image/*,video/*" multiple>
+<p class="notice">Uploaded files are displayed only in this browser and on this device.</p>
+</div>
+
+<div class="gallery-grid" id="galleryGrid">
+<div class="gallery-item"><video controls poster="image/Screenshot_20261215_141052_Suno.jpg">
+  <source src="vidoes p/2d243de0a2846de53929261e32b16034_1796944135104.mp4" Votre navigateur ne supporte pas la vidéo.alt="ZIA">
+    </video><p>ETERNAL LOVE</p></div>
+<div class="gallery-item"><video controls poster="image/Screenshot_20261215_140656_Suno.jpg">
+  <source src="vidoes p/f7472570108dcb2b7727446e30f08291_1796823129473.mp4" Votre navigateur ne supporte pas la vidéo.alt="ZIA">
+    </video><p>Cœurs Néon</p></div>
+<div class="gallery-item"><video controls poster="image/Screenshot_20261215_141300_Suno.jpg">
+  <source src="vidoes p/77fb9c29016b40ddc27b920610477b47_1796944093622.mp4" Votre navigateur ne supporte pas la vidéo.alt="ZIA">
+    </video>
+  <p>GAME ON</p>
+  </div>
+  <div class="gallery-item"><video controls poster="image/Screenshot_20261215_141351_Suno.jpg">
+      <source src="vidoes p/072744c322f5fd28b01bfa7eb9f3a474_1796944078084.mp4" Votre navigateur ne supporte pas la
+        vidéo.alt="ZIA"> </video><p>Neon Heart — Touch the Sky</p></div>
+<div class="gallery-item"><video controls poster="image/Screenshot_20261215_141147_Suno.jpg">
+  <source src="vidoes p/VID-20261108-WA0006.mp4" Votre navigateur ne supporte pas la vidéo.alt="ZIA">
+    </video>
+  <p>Fl Under the Moon
+</p>
+  </div>
+  <div class="gallery-item"><video controls poster="image/IMG-20261217-WA0046.jpg">
+      <source src="vidoes p/VID-20261210-WA0000.mp4" Votre navigateur ne supporte pas la
+        vidéo.alt="ZIA"></video><p>excerpt from the Blackstars concert</p></div>
+<div class="gallery-item"><video controls poster="image/Screenshot_20261215_141147_Suno.jpg">
+  <source src="vidoes p/VID-20261108-WA0006.mp4" Votre navigateur ne supporte pas la vidéo.alt="ZIA">
+    </video>
+  <p>Fl Under the Moon
+</p> </video><p>Flowers 🌸</p></div>
+<div class="gallery-item"><video controls poster="image/Screenshot_20261215_141558_Suno.jpg">
+  <source src="vidoes p/VID-20261122-WA0018.mp4" Votre navigateur ne supporte pas la
+    vidéo.alt="ZIA">
+</video><p>Neon Heart – City of Love
+</p></div>
+<div class="gallery-item"><video controls poster="image/Screenshot_20261215_141621_Suno.jpg">
+  <source src="vidoes p/VID-20261123-WA0016.mp4" Votre navigateur ne supporte pas la
+    vidéo.alt="ZIA">
+</video><p>Christmas Dreams</p></div>
+<div class="gallery-item"><video controls poster="image/Screenshot_20261215_141621_Suno.jpg">
+    <source src="vidoes p/VID-20261202-WA0025.mp4" Votre navigateur ne supporte pas la vidéo.alt="ZIA">
+  </video>
+  <p>Christmas Dreams</p>
+</div>
+<div class="gallery-item"><video controls poster="image/Screenshot_20261215_141929_Suno.jpg">
+    <source src="vidoes p/VID-20261213-WA0011.mp4" Votre navigateur ne supporte pas la vidéo.alt="ZIA">
+  </video>
+  <p>Christmas Magic</p>
+</div>
+<div class="gallery-item"><video controls poster="image/Screenshot_20261215_141740_Suno.jpg">
+    <source src="vidoes p/VID-20261127-WA0010.mp4" Votre navigateur ne supporte pas la vidéo.alt="ZIA">
+  </video>
+  <p>NEON HEART WHERE DREAMS BLOOM</p>
+</div>
+<div class="gallery-item"><video controls poster="image/Screenshot_20261215_141520_Suno.jpg">
+    <source src="vidoes p/VID-20261122-WA0000.mp4" Votre navigateur ne supporte pas la vidéo.alt="ZIA">
+  </video>
+  <p>BREAK THE LIMIT</p>
+</div>
+<div class="gallery-item"><video controls poster="image/Screenshot_20261215_141715_Suno.jpg">
+    <source src="vidoes p/VID-20261125-WA0008.mp4" Votre navigateur ne supporte pas la vidéo.alt="ZIA">
+  </video>
+  <p>NEON ANGEL: Angel in my Dreams</p>
+</div>
+<div class="gallery-item"><video controls poster="image/image_d302b915-b342-4e2c-9027-85b20af6dfd2.jpg">
+    <source src="vidoes p/VID-20261114-WA0028.mp4" Votre navigateur ne supporte pas la vidéo.alt="ZIA">
+  </video>
+  <p>BLACKSTARS</p>
+</div>
+<div class="gallery-item"><video controls poster="image/Screenshot_20261215_141218_Suno.jpg">
+    <source src="vidoes p/VID-20261110-WA0013.mp4" Votre navigateur ne supporte pas la vidéo.alt="ZIA">
+  </video>
+  <p>AU CLAIR DE LUNE</p>
+</div>
+<div class="gallery-item"><video controls poster="image/Screenshot_20261215_140815_Suno.jpg">
+    <source src="vidoes p/VID-20261106-WA0002.mp4" Votre navigateur ne supporte pas la vidéo.alt="ZIA">
+  </video>
+  <p>Pastel Dream</p>
+</div>
+<div class="gallery-item"><video controls poster="image/Screenshot_20261215_141003_Suno.jpg">
+    <source src="vidoes p/VID-20261104-WA0007.mp4" Votre navigateur ne supporte pas la vidéo.alt="ZIA">
+  </video>
+  <p>RAYN THE QUEEN OF RAP</p>
+</div>
+<div class="gallery-item"><video controls poster="image/Screenshot_20261215_140656_Suno.jpg">
+    <source src="vidoes p/VID-20261104-WA0000.mp4" Votre navigateur ne supporte pas la vidéo.alt="ZIA">
+  </video>
+  <p>NEON HEART: Coeur Néon</p>
+</div>
+<div class="gallery-item"><video controls poster="image/IMG-20261217-WA0046.jpg">
+    <source src="vidoes p/VID-20261217-WA0045.mp4" Votre navigateur ne supporte pas la vidéo.alt="ZIA">
+  </video>
+  <p>YOU ARE MY STAR</p>
+</div>
+<div class="gallery-item"><video controls poster="image/Screenshot_20261221_170354_Suno.jpg">
+    <source src="vidoes p/VID-20261221-WA0000.mp4" Votre navigateur ne supporte pas la vidéo.alt="ZIA">
+  </video>
+  <p>Christmas Light</p>
+</div>
+<div class="gallery-item"><video controls poster="image/Screenshot_20261221_170354_Suno.jpg">
+    <source src="vidoes p/VID-20261221-WA0003.mp4" Votre navigateur ne supporte pas la vidéo.alt="ZIA">
+  </video>
+  <p>Christmas Light</p>
+</div>
+<div class="gallery-item"><video controls poster="image/Screenshot_20261228_123630_Suno.jpg">
+    <source src="vidoes p/VID-20261226-WA0005.mp4" Votre navigateur ne supporte pas la vidéo.alt="ZIA">
+  </video>
+  <p>When The Sky Calls</p>
+</div>
+<div class="gallery-item"><video controls poster="image/Screenshot_20261228_123559_Suno.jpg">
+    <source src="vidoes p/VID-20261224-WA0008.mp4" Votre navigateur ne supporte pas la vidéo.alt="ZIA">
+  </video>
+  <p>Midnight Wish</p>
+</div>
+<div class="gallery-item"><video controls poster="image/Screenshot_20261228_124901_Suno.jpg">
+    <source src="vidoes p/VID-20261228-WA0004.mp4" Votre navigateur ne supporte pas la vidéo.alt="ZIA">
+  </video>
+  <p>Love On Replay</p>
+</div>
+<div class="gallery-item"><video controls poster="image/Screenshot_20261228_124914_Suno.jpg">
+    <source src="vidoes p/VID-20261228-WA0003.mp4" Votre navigateur ne supporte pas la vidéo.alt="ZIA">
+  </video>
+  <p>Love On Replay remix</p>
+</div>
+</div>
+</div>
+
+
+</section>
+
+<section class="fans" id="fans">
+<div class="container">
+<h2 class="section-title">FAN <span class="accent">COMMUNITY</span></h2>
+<p class="section-subtitle">Send a message to BLΛƆKƧTΛRƧ or your favorite member.</p>
+
+<form class="contact-form" id="fanForm">
+<input type="text" id="fanName" maxlength="40" required placeholder="Your nickname">
+
+<select id="fanMember" required>
+<option value="">Choose a recipient</option>
+<option value="BLΛƆKƧTΛRƧ">BLΛƆKƧTΛRƧ</option>
+<option value="RAYN">RAYN</option>
+<option value="LINA">LINA</option>
+<option value="SORA">SORA</option>
+<option value="ZIA">ZIA</option>
+<option value="JAY">JAY</option>
+<option value="MANAGEMENT">Management</option>
+</select>
+
+<textarea id="fanText" maxlength="1000" required placeholder="Write your message..."></textarea>
+
+<button type="submit" class="btn">Post My Message</button>
+<button type="button" class="btn btn-outline" id="sendEmailBtn">Send to Management by Email</button>
+<p class="notice">Messages are saved locally on this device. They are not automatically visible to other visitors.</p>
+</form>
+
+<div id="fanMessages" style="max-width:720px;margin:25px auto 0"></div>
+</div>
+</section>
+
+<section class="management" id="management">
+<div class="container">
+<h2 class="section-title">OFFICIAL <span class="accent">MANAGEMENT</span></h2>
+<p class="section-subtitle">For business inquiries, events, collaborations and partnerships.</p>
+
+<div class="management-card">
+<h2 style="font-family:Orbitron,sans-serif">BLΛƆKƧTΛRƧ MANAGEMENT</h2>
+<p>Official contact center for BLΛƆKƧTΛRƧ.</p>
+
+<a class="contact-link whatsapp" href="https://wa.me/243890791061" target="_blank" rel="noopener">
+<i class="fab fa-whatsapp"></i>
+<span><strong>Open WhatsApp and Chat With Us</strong><br>+243 890 791 061</span>
+</a>
+
+<a class="contact-link" href="mailto:bokokondesethetery@gmail.com">
+<i class="fas fa-envelope"></i>
+<span><strong>Contact Us by Email</strong><br>bokokondesethetery@gmail.com</span>
+</a>
+
+<p class="notice">WhatsApp will open the app if installed, or WhatsApp Web in your browser.</p>
+</div>
+</div>
+</section>
+
+<section id="social-media" style="padding-top:45px;padding-bottom:55px;background:#100b1b">
+<div class="container">
+<h2 class="section-title">FOLLOW <span class="accent">BLΛƆKƧTΛRƧ</span></h2>
+<p class="section-subtitle">Follow our official social media accounts and stay connected.</p>
+
+<div class="socials">
+<a href="https://youtube.com/@blackstars-t9d?feature=shared" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube" style="color:#ff3333"></i></a>
+<a href="https://www.instagram.com/blackstars_official12?dmpr=MXN2Y2g2anMydGwz" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram" style="color:#e879b9"></i></a>
+<a href="https://www.tiktok.com/@blackstars.official1?_r=1&_t=ZS-9CDfgaP4ly0" target="_blank" rel="noopener" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+</div>
+<p class="social-label">YouTube · Instagram · TikTok</p>
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="logo">BLΛƆKƧTΛRƧ</div>
+<p>Five stars. One universe. Infinite dreams.</p>
+<div class="socials">
+<a href="https://youtube.com/@blackstars-t9d?feature=shared" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+<a href="https://www.instagram.com/blackstars_official12?dmpr=MXN2Y2g2anMydGwz" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+<a href="https://www.tiktok.com/@blackstars.official1?_r=1&_t=ZS-9CDfgaP4ly0" target="_blank" rel="noopener" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+</div>
+<p>© <span id="year"></span> BLΛƆKƧTΛRƧ. All rights reserved.</p>
+</footer>
+
+<script>
+// OFFICIAL CONTACTS
+const MANAGEMENT_EMAIL = "bokokondesethetery@gmail.com";
+const MANAGEMENT_WHATSAPP = "243890791061";
+
+// SUNO SONG COLLECTION
+// Replace TRACK names with the real song titles when available.
+const songs = [
+{title:"Cœurs Néon",url:"https://suno.com/s/SqbbHphixnArmeYb",icon:"fa-music"},
+{title:"Cœurs néon",url:"https://suno.com/s/LOAdDTRnjz2pNgvQ",icon:"fa-heart"},
+{title:"Neon Heart",url:"https://suno.com/s/50dNuj5oTdiiUr7h",icon:"fa-star"},
+{title:"VØLTAGE – LIGHT IT UP!. 🎧🔥",url:"https://suno.com/s/XZDsG4Ppy2Eq7KU3",icon:"fa-snowflake"},
+{title:"Only You",url:"https://suno.com/s/g6KEgaOf69pLJ0e1",icon:"fa-moon"},
+{title:"AU CLAIR DE LUNE",url:"https://suno.com/s/Zn7lZNpAwhjhn0fm",icon:"fa-cloud-moon"},
+{title:"Fire In Our Hearts",url:"https://suno.com/s/DSxcpR5NwG0iRWVK"},
+{title:"White Fire",url:"https://suno.com/s/GMejB1wV3km6OTtw"},
+{title:"ETERNAL LOVE. 💜",url:"https://suno.com/s/P1fNMoa64AUW2Ukf"},
+{title:"ETERNAL LOVE. 💜",url:"https://suno.com/s/PXjOV2KAK8BedDyd"},
+{title:"ETERNAL LOVE. 💜",url:"https://suno.com/s/3s8cy8boDHdUqnIT"},
+{title:"Fl Under the Moon",url:"https://suno.com/s/58XUqkYEgKNCxvQU"},
+{title:"Flowers 🌸",url:"https://suno.com/s/fIJ7ilLSuQKn9Nu2"},
+{title:"AU CLAIRE DE LUNE",url:"https://suno.com/s/P6w5nAL2f8LJFHY9"},
+{title:"Neon Angel",url:"https://suno.com/s/gWGrRmYgnecHfhzp"},
+{title:"AU CLAIR DE LUNE",url:"https://suno.com/s/Ekn7Ls2tV6xqWuud"},
+{title:"GAME ON",url:"https://suno.com/s/igq09MB7cESl0gYn"},
+{title:"Neon Heart — Touch the Sky",url:"https://suno.com/s/iTC9XPtkOpAIl9CJ"},
+{title:"Neon Heart",url:"https://suno.com/s/UUFvK9zZ9lYX6zaE"},
+{title:"Neon Heart – Break The Limit",url:"https://suno.com/s/32Qb0FLSshCNisGl"},
+{title:"Neon Heart – City of Love",url:"https://suno.com/s/Q7gVaQZFmKfr3Wln"},
+{title:"Christmas Dreams",url:"https://suno.com/s/GZ0PGzQBIZZ6nad0"},
+{title:"VØLTAGE – LIGHT IT UP!. 🎧🔥",url:"https://suno.com/s/17RujZ1XX1marbFN"},
+{title:"Neon Angel",url:"https://suno.com/s/FiG8hqJ5iAjApo5X"},
+{title:" NEON HEART — WHERE DREAMS BLOOM",url:"https://suno.com/s/3ECSmqwn9s2QAMDU"},
+{title:"You're My Universe",url:"https://suno.com/s/SQBEiBWUZuhydMeb"},
+{title:"You're My Universe",url:"https://suno.com/s/V2Bx5maBngaBPK96"},
+{ title: "You're My Universe", url: "https://suno.com/s/V2Bx5maBngaBPK96" },
+{ title: "Snowflake Love", url: "https://suno.com/s/FsPf5zdSMD7Rq9pJ" },
+{ title: "Snowflake Love", url: "https://suno.com/s/OCmh8SWfhsGO0psU" },
+{ title: "Christmas Magic", url: "https://suno.com/s/BNJSGImEie0xUoHH" },
+{ title: "December Magic", url: "https://suno.com/s/1bPHhtJXNVjLRoiX" },
+{ title: "YOU ARE MY STAR", url: "https://suno.com/s/0hRR9rM9MqsgfjNF" },
+{ title: "Christmas lights", url: "https://suno.com/s/owPbqepnnPm4BSRq" },
+{ title: "Christmas Lights", url: "https://suno.com/s/UqWkyr7srGVwh2Mw" },
+{ title: "When the Sky Calls", url: "https://suno.com/s/xVIcliw4nkxjf8EO" },
+{ title: "Midnight Wish", url: "https://suno.com/s/o6zocKgsiUHGIE9j" },
+{ title: "Midnight Wish", url: "https://suno.com/s/AFYSbRZfwfocw23p" },
+{ title: "Love On Replay", url: "https://suno.com/s/nSobOiTmQbQpVBcV" },
+{ title: "Love On Replay Remix", url: "https://suno.com/s/nUgKf5MewOHO6d29" },
+{ title: "STARDUST", url: "https://suno.com/s/KqAaPRGiJzIwZsQq" },
+{ title: "STARDUST", url: "https://suno.com/s/7hEX4mLm3AcLz6kc" },
+];
+
+// DISPLAY SONGS
+const musicGrid = document.getElementById("musicGrid");
+
+songs.forEach((song,index)=>{
+const card=document.createElement("article");
+card.className="music-card";
+
+const cover=document.createElement("div");
+cover.className="cover";
+
+const icon=document.createElement("i");
+icon.className="fas "+(song.icon || "fa-headphones");
+cover.appendChild(icon);
+
+const title=document.createElement("h3");
+title.textContent=song.title;
+
+const description=document.createElement("p");
+description.textContent="BLΛƆKƧTΛRƧ · Single";
+
+const link=document.createElement("a");
+link.className="btn";
+link.href=song.url;
+link.target="_blank";
+link.rel="noopener";
+link.innerHTML='<i class="fas fa-play"></i> LISTEN ON SUNO';
+
+card.append(cover,title,description,link);
+musicGrid.appendChild(card);
+});
+
+// MOBILE MENU
+const menuBtn=document.getElementById("menuBtn");
+const navLinks=document.getElementById("navLinks");
+
+menuBtn.addEventListener("click",()=>{
+navLinks.classList.toggle("show");
+});
+
+document.querySelectorAll(".nav-links a").forEach(link=>{
+link.addEventListener("click",()=>{
+navLinks.classList.remove("show");
+});
+});
+
+// CURRENT YEAR
+document.getElementById("year").textContent=new Date().getFullYear();
+
+// LANGUAGE SWITCHER
+function changeLanguage(language){
+const selected=language==="ko"?"ko":"en";
+document.documentElement.lang=selected;
+
+document.querySelectorAll("[data-en][data-ko]").forEach(element=>{
+element.textContent=element.dataset[selected];
+});
+
+document.querySelectorAll("[data-placeholder-en][data-placeholder-ko]").forEach(element=>{
+element.placeholder=selected==="ko"
+?element.dataset.placeholderKo
+:element.dataset.placeholderEn;
+});
+
+document.getElementById("enButton").classList.toggle("active",selected==="en");
+document.getElementById("koButton").classList.toggle("active",selected==="ko");
+
+localStorage.setItem("blackstarsLanguage",selected);
+}
+
+changeLanguage(localStorage.getItem("blackstarsLanguage")||"en");
+
+// FAN MESSAGE SYSTEM
+const fanForm=document.getElementById("fanForm");
+const fanMessages=document.getElementById("fanMessages");
+
+function loadFanMessages(){
+let messages=[];
+try{
+messages=JSON.parse(localStorage.getItem("blackstarsFanMessages")||"[]");
+if(!Array.isArray(messages))messages=[];
+}catch(error){messages=[];}
+
+fanMessages.innerHTML="";
+
+messages.slice().reverse().forEach(message=>{
+const item=document.createElement("div");
+item.className="fan-message";
+
+const title=document.createElement("strong");
+title.textContent=message.name+" → "+message.member;
+
+const content=document.createElement("p");
+content.textContent=message.text;
+
+const date=document.createElement("small");
+date.textContent=message.date;
+
+item.append(title,content,date);
+fanMessages.appendChild(item);
+});
+}
+
+fanForm.addEventListener("submit",function(event){
+event.preventDefault();
+
+const name=document.getElementById("fanName").value.trim();
+const member=document.getElementById("fanMember").value;
+const message=document.getElementById("fanText").value.trim();
+
+if(!name||!member||!message){
+alert("Please complete all fields.");
+return;
+}
+
+let messages=[];
+try{
+messages=JSON.parse(localStorage.getItem("blackstarsFanMessages")||"[]");
+if(!Array.isArray(messages))messages=[];
+}catch(error){messages=[];}
+
+messages.push({
+name:name,
+member:member,
+text:message,
+date:new Date().toLocaleString()
+});
+
+try{
+localStorage.setItem("blackstarsFanMessages",JSON.stringify(messages));
+}catch(error){
+alert("Storage is full. Your message could not be saved.");
+return;
+}
+
+fanForm.reset();
+loadFanMessages();
+
+const language=localStorage.getItem("blackstarsLanguage")||"en";
+alert(language==="ko"?"메시지가 저장되었습니다!":"Your message has been saved!");
+});
+
+// SEND MESSAGE BY EMAIL
+document.getElementById("sendEmailBtn").addEventListener("click",function(){
+const name=document.getElementById("fanName").value.trim();
+const member=document.getElementById("fanMember").value;
+const message=document.getElementById("fanText").value.trim();
+
+if(!name||!member||!message){
+alert("Please complete all fields.");
+return;
+}
+
+const subject=encodeURIComponent("BLΛƆKƧTΛRƧ Fan Message - "+member);
+const body=encodeURIComponent(
+"Name: "+name+
+"\nRecipient: "+member+
+"\n\nMessage:\n"+message
+);
+
+window.location.href="mailto:"+MANAGEMENT_EMAIL+
+"?subject="+subject+"&body="+body;
+});
+
+// GALLERY LOCAL UPLOAD
+const galleryUpload=document.getElementById("galleryUpload");
+const galleryGrid=document.getElementById("galleryGrid");
+
+galleryUpload.addEventListener("change",function(event){
+const files=Array.from(event.target.files||[]);
+
+files.forEach(file=>{
+if(!file.type.startsWith("image/")&&!file.type.startsWith("video/"))return;
+
+const url=URL.createObjectURL(file);
+const card=document.createElement("div");
+card.className="gallery-item";
+
+let media;
+
+if(file.type.startsWith("image/")){
+media=document.createElement("img");
+media.alt=file.name;
+media.src=url;
+}else{
+media=document.createElement("video");
+media.src=url;
+media.controls=true;
+}
+
+const caption=document.createElement("p");
+caption.textContent=file.name;
+
+card.append(media,caption);
+galleryGrid.prepend(card);
+});
+
+galleryUpload.value="";
+});
+
+// LOAD SAVED FAN MESSAGES
+loadFanMessages();
+</script>
+
+</body>
+</html>
